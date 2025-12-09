@@ -1,13 +1,13 @@
 <?php
 
-    require_once('cors.php');
-    require_once('conexion.php');
+    require_once 'cors.php';
+    require_once 'conexion.php';
     require_once 'auth.php';
 
-    
+    $pdo = new Conexion();
+    $auth = new Auth();
 
     
-    $pdo = new Conexion();
     try {
         $auth->validateToken();
     } catch (Exception $e) {
