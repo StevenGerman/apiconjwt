@@ -1,6 +1,6 @@
 <?php
 
-require __DIR__ ."/../vendor/autoload.php";
+require __DIR__ ."/vendor/autoload.php";
 
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
@@ -31,7 +31,7 @@ class Auth{
     if (stripos($authHeader, 'Bearer ') === 0) {
         $jwt = trim(substr($authHeader, 7));
     } else {
-        throw new Exception("Formato de token inválido");
+        throw new Exception("Token inválido");
     }
 
         return JWT::decode($jwt,new Key($this->key, "HS256"));

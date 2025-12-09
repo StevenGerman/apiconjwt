@@ -1,5 +1,5 @@
 <?php
-
+require __DIR__ ."/vendor/autoload.php";
 require_once ('cors.php');
 require_once('conexion.php');
 require_once('auth.php');

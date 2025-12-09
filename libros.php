@@ -5,6 +5,7 @@
     require_once 'auth.php';
 
     $pdo = new Conexion();
+    $auth = new Auth();
 
     
     try {
