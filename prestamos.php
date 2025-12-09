@@ -84,10 +84,13 @@
         $sql = "INSERT INTO prestamos (presFechaSal, presFechaDev, presObservacion, personaID,libroID)
         VALUES (:presFechaSal, :presFechaDev, :presObservacion,:personaID,:libroID)";
 
+        $fechaDevolucion = isset($data->presFechaDev) ? $data->presFechaDev : null;
+        $presObservacion = isset($data->presObservacion) ? $data->presObservacion : null;
+
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':presFechaSal', $data->presFechaSal);
-        $stmt->bindParam(':presFechaDev', $data->presFechaDev);
-        $stmt->bindParam(':presObservacion', $data->presObservacion);
+        $stmt->bindParam(':presFechaDev', $fechaDevolucion);
+        $stmt->bindParam(':presObservacion', $presObservacion);
         $stmt->bindParam(':personaID', $data->personaID);
         $stmt->bindParam(':libroID', $data->libroID);
 
