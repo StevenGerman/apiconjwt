@@ -30,9 +30,9 @@ function postRequest(PDO $pdo, AUTH $auth){
 
     $perDni = trim($data->perDni);
     $perContrasena = $data->perContrasena;
+    
 
-    $sql = "SELECT idPersona, perContrasena, rolID 
-            FROM personas 
+    $sql = "SELECT idPersona, perContrasena, rolID FROM personas 
             WHERE perDni = :perDni";
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':perDni', $perDni);
@@ -53,7 +53,7 @@ function postRequest(PDO $pdo, AUTH $auth){
     
 
     //  Verificar contraseña
-    if(!password_verify($perContrasena, $usuario['perContrasena'])){
+    if(!$usuario || $perContrasena !== $usuario['perContrasena']){
         http_response_code(401);
         echo json_encode([
             "success" => false,

@@ -24,7 +24,7 @@ function postRequest(PDO $pdo){
         $perNombre = trim($data->perNombre);
         $perApellido = trim($data->perApellido);
         $perDni = trim($data->perDni);
-        $perContrasena = $data->perContrasena;
+        $perContrasena = $data->perContrasena; // 🛑 Contraseña en texto plano
 
         // Verificar si el DNI ya existe
         $stmtUsuarioExistente = $pdo->prepare("SELECT idPersona FROM personas WHERE perDni = :perDni");
@@ -37,9 +37,10 @@ function postRequest(PDO $pdo){
             return;
         }
 
-        // Hashear contraseña
-        $hashedPassword = password_hash($perContrasena, PASSWORD_BCRYPT);
-        $rol = 1; // estudiante
+        // 🛑 Lógica de Hashing Eliminada
+        // $hashedPassword = password_hash($perContrasena, PASSWORD_BCRYPT);
+        // Usamos la contraseña en texto plano
+        $rol = 1; // Asumiendo rol = 1 es estudiante
 
         // Insertar usuario
         $sql = "INSERT INTO personas (perNombre, perApellido, perDni, perContrasena, rolID) 
@@ -48,7 +49,7 @@ function postRequest(PDO $pdo){
         $stmt->bindParam(':perNombre', $perNombre);
         $stmt->bindParam(':perApellido', $perApellido);
         $stmt->bindParam(':perDni', $perDni);
-        $stmt->bindParam(':perContrasena', $hashedPassword);
+        $stmt->bindParam(':perContrasena', $perContrasena); // ⚠️ Insertando texto plano
         $stmt->bindParam(':rolID', $rol, PDO::PARAM_INT);
 
         try {
@@ -56,8 +57,10 @@ function postRequest(PDO $pdo){
             http_response_code(201);
             echo json_encode(['message'=>'Usuario creado exitosamente']);
         } catch(PDOException $e){
+            // Mejorar el manejo de errores: no exponer el detalle en producción
             http_response_code(500);
-            echo json_encode(['error'=>'Error al crear usuario', 'detalle'=>$e->getMessage()]);
+            error_log("Error de registro: " . $e->getMessage());
+            echo json_encode(['error'=>'Error interno al crear usuario']);
         }
 
     } else {
@@ -66,4 +69,3 @@ function postRequest(PDO $pdo){
         return;
     }
 }
-?>
